@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Management System</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-university"></i>
+                <span>UniManage</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#student" class="nav-link">Student</a>
+                <a href="#faculty" class="nav-link">Faculty</a>
+                <a href="#admin" class="nav-link">Admin</a>
+                <a href="#library" class="nav-link">Library</a>
+                <a href="#finance" class="nav-link">Finance</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>Welcome to UniManage</h1>
+                    <p>Your comprehensive university management solution</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showLogin()">Get Started</button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('about')">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+            </div>
+
+            <div class="features-section" id="about">
+                <div class="container">
+                    <h2>Our Mission & Values</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Student-Centered</h3>
+                            <p>Empowering students with easy access to academic resources and services</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <h3>Faculty Excellence</h3>
+                            <p>Supporting educators with modern tools for effective teaching</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-cogs"></i>
+                            <h3>Efficient Management</h3>
+                            <p>Streamlined administrative processes for better university operations</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-book"></i>
+                            <h3>Academic Excellence</h3>
+                            <p>Promoting quality education through innovative learning solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Dashboard -->
+        <section id="student" class="page">
+            <div class="dashboard-header">
+                <h1>Student Dashboard</h1>
+                <div class="user-info">
+                    <span id="studentName">Welcome, Student</span>
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="profile-img">
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-menu">
+                        <a href="#" class="menu-item active" data-tab="profile">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                        <a href="#" class="menu-item" data-tab="courses">
+                            <i class="fas fa-book-open"></i> Courses
+                        </a>
+                        <a href="#" class="menu-item" data-tab="grades">
+                            <i class="fas fa-chart-line"></i> Grades
+                        </a>
+                        <a href="#" class="menu-item" data-tab="schedule">
+                            <i class="fas fa-calendar"></i> Schedule
+                        </a>
+                        <a href="#" class="menu-item" data-tab="notifications">
+                            <i class="fas fa-bell"></i> Notifications
+                        </a>
+                        <a href="#" class="menu-item" data-tab="gpa-chart">
+                            <i class="fas fa-chart-bar"></i> GPA Chart
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dashboard-main">
+                    <!-- Profile Tab -->
+                    <div class="tab-content active" id="profile">
+                        <div class="card">
+                            <h3>Student Profile</h3>
+                            <div class="profile-form">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profileName" value="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label>Student ID</label>
+                                    <input type="text" id="studentId" value="STU001" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" value="john.doe@university.edu">
+                                </div>
+                                <div class="form-group">
+                                    <label>Department</label>
+                                    <input type="text" id="department" value="Computer Science" readonly>
+                                </div>
+                                <button class="btn btn-primary" onclick="updateProfile()">Update Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Courses Tab -->
+                    <div class="tab-content" id="courses">
+                        <div class="card">
+                            <h3>Course Enrollment</h3>
+                            <div class="courses-grid" id="coursesGrid">
+                                <!-- Courses will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grades Tab -->
+                    <div class="tab-content" id="grades">
+                        <div class="card">
+                            <h3>Academic Transcript</h3>
+                            <div class="grades-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Course</th>
+                                            <th>Credits</th>
+                                            <th>Grade</th>
+                                            <th>GPA</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gradesTableBody">
+                                        <!-- Grades will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Tab -->
+                    <div class="tab-content" id="schedule">
+                        <div class="card">
+                            <h3>Class Schedule</h3>
+                            <div class="schedule-grid" id="scheduleGrid">
+                                <!-- Schedule will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Tab -->
+                    <div class="tab-content" id="notifications">
+                        <div class="card">
+                            <h3>Notifications</h3>
+                            <div class="notifications-list" id="notificationsList">
+                                <!-- Notifications will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GPA Chart Tab -->
+                    <div class="tab-content" id="gpa-chart">
+                        <div class="card">
+                            <h3>Semester GPA Progression</h3>
+                            <div class="chart-container">
+                                <canvas id="gpaChart" width="800" height="400"></canvas>
+                            </div>
+                            <div class="gpa-stats" style="margin-top: 2rem;">
+                                <div class="stats-grid">
+                                    <div class="stat-card">
+                                        <h4 id="currentGPA">0.00</h4>
+                                        <p>Current GPA</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <h4 id="highestGPA">0.00</h4>
+                                        <p>Highest GPA</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <h4 id="totalCredits">0</h4>
+                                        <p>Total Credits</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <h4 id="avgGPA">0.00</h4>
+                                        <p>Average GPA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faculty Dashboard -->
+        <section id="faculty" class="page">
+            <div class="dashboard-header">
+                <h1>Faculty Dashboard</h1>
+                <div class="user-info">
+                    <span id="facultyName">Welcome, Faculty</span>
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="profile-img">
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-menu">
+                        <a href="#" class="menu-item active" data-tab="faculty-courses">
+                            <i class="fas fa-chalkboard"></i> My Courses
+                        </a>
+                        <a href="#" class="menu-item" data-tab="roster">
+                            <i class="fas fa-users"></i> Class Roster
+                        </a>
+                        <a href="#" class="menu-item" data-tab="materials">
+                            <i class="fas fa-file-upload"></i> Materials
+                        </a>
+                        <a href="#" class="menu-item" data-tab="attendance">
+                            <i class="fas fa-check-circle"></i> Attendance
+                        </a>
+                        <a href="#" class="menu-item" data-tab="submit-grades">
+                            <i class="fas fa-edit"></i> Submit Grades
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dashboard-main">
+                    <div class="tab-content active" id="faculty-courses">
+                        <div class="card">
+                            <h3>My Courses</h3>
+                            <div class="courses-grid" id="facultyCoursesGrid">
+                                <!-- Faculty courses will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="roster">
+                        <div class="card">
+                            <h3>Class Roster</h3>
+                            <div class="form-group">
+                                <label>Select Course</label>
+                                <select id="rosterCourseSelect">
+                                    <option value="">Select a course</option>
+                                </select>
+                            </div>
+                            <div class="grades-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Department</th>
+                                            <th>Section</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rosterTableBody">
+                                        <!-- Roster will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="materials">
+                        <div class="card">
+                            <h3>Upload Course Materials</h3>
+                            <form class="upload-form">
+                                <div class="form-group">
+                                    <label>Course</label>
+                                    <select id="materialCourse">
+                                        <option value="">Select course</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Material Title</label>
+                                    <input type="text" id="materialTitle" placeholder="Enter material title">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea id="materialDescription" placeholder="Enter description"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>File Upload</label>
+                                    <input type="file" id="materialFile">
+                                </div>
+                                <button type="button" class="btn btn-primary" onclick="uploadMaterial()">Upload
+                                    Material</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="attendance">
+                        <div class="card">
+                            <h3>Take Attendance</h3>
+                            <div class="form-group">
+                                <label>Select Course</label>
+                                <select id="attendanceCourseSelect">
+                                    <option value="">Select a course</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="attendanceDate" value="2025-01-08">
+                            </div>
+                            <div id="attendanceList">
+                                <!-- Attendance list will be populated by JavaScript -->
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveAttendance()">Save
+                                Attendance</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="submit-grades">
+                        <div class="card">
+                            <h3>Submit Grades</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div class="form-group">
+                                    <label>Select Course</label>
+                                    <select id="gradesCourseSelect">
+                                        <option value="">Select a course</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Filter by Section</label>
+                                    <select id="sectionFilter">
+                                        <option value="">All Sections</option>
+                                        <option value="A">Section A</option>
+                                        <option value="B">Section B</option>
+                                        <option value="C">Section C</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grades-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Section</th>
+                                            <th>Quiz</th>
+                                            <th>Assignment</th>
+                                            <th>Presentation</th>
+                                            <th>Midterm</th>
+                                            <th>Final</th>
+                                            <th>Final Grade</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gradesSubmissionBody">
+                                        <!-- Grades submission will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="submitAllGrades()">Submit All
+                                Grades</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin" class="page">
+            <div class="dashboard-header">
+                <h1>Admin Panel</h1>
+                <div class="user-info">
+                    <span id="adminName">Welcome, Administrator</span>
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="profile-img">
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-menu">
+                        <a href="#" class="menu-item active" data-tab="user-management">
+                            <i class="fas fa-users-cog"></i> User Management
+                        </a>
+                        <a href="#" class="menu-item" data-tab="course-management">
+                            <i class="fas fa-book"></i> Course Management
+                        </a>
+                        <a href="#" class="menu-item" data-tab="reports">
+                            <i class="fas fa-chart-bar"></i> Reports
+                        </a>
+                        <a href="#" class="menu-item" data-tab="assignments">
+                            <i class="fas fa-user-tie"></i> Faculty Assignments
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dashboard-main">
+                    <div class="tab-content active" id="user-management">
+                        <div class="card">
+                            <h3>User Management</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <button class="btn btn-primary" onclick="showAddUserModal()">Add New User</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Filter by Type</label>
+                                <select id="userTypeFilter" onchange="filterUsers()">
+                                    <option value="all">All Users</option>
+                                    <option value="students">Students</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <div class="grades-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Type</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <!-- Users will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="course-management">
+                        <div class="card">
+                            <h3>Course Management</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <button class="btn btn-primary" onclick="showAddCourseModal()">Add New Course</button>
+                            </div>
+                            <div class="courses-grid" id="adminCoursesGrid">
+                                <!-- Courses will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="reports">
+                        <div class="card">
+                            <h3>System Reports</h3>
+                            <div class="features-grid">
+                                <div class="feature-card">
+                                    <i class="fas fa-users"></i>
+                                    <h4>Total Students</h4>
+                                    <p id="totalStudents">0</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <h4>Total Faculty</h4>
+                                    <p id="totalFaculty">0</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-book"></i>
+                                    <h4>Total Courses</h4>
+                                    <p id="totalCourses">0</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <h4>Total Enrollments</h4>
+                                    <p id="totalEnrollments">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="assignments">
+                        <div class="card">
+                            <h3>Faculty Course Assignments</h3>
+                            <div class="grades-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Faculty</th>
+                                            <th>Department</th>
+                                            <th>Assigned Courses</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="assignmentsTableBody">
+                                        <!-- Assignments will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Library Management -->
+        <section id="library" class="page">
+            <div class="container">
+                <h1>Library Management</h1>
+
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>Search Books</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                        <input type="text" id="bookSearch" placeholder="Search by title, author, or ISBN"
+                            style="flex: 1;">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Economics">Economics</option>
+                            <option value="Business">Business</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="searchBooks()">Search</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>Available Books</h3>
+                    <div class="courses-grid" id="booksGrid">
+                        <!-- Books will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Borrow/Return Book</h3>
+                    <form class="library-form">
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" id="borrowStudentId" placeholder="Enter student ID">
+                        </div>
+                        <div class="form-group">
+                            <label>Book ID</label>
+                            <input type="text" id="borrowBookId" placeholder="Enter book ID">
+                        </div>
+                        <div class="form-group">
+                            <label>Action</label>
+                            <select id="libraryAction">
+                                <option value="borrow">Borrow Book</option>
+                                <option value="return">Return Book</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="handleLibraryAction()">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finance Page -->
+        <section id="finance" class="page">
+            <div class="container">
+                <h1>Finance Management</h1>
+
+                <div class="features-grid" style="margin-bottom: 2rem;">
+                    <div class="feature-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h4>Total Tuition</h4>
+                        <p>$15,000</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Amount Paid</h4>
+                        <p>$10,000</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>Amount Due</h4>
+                        <p style="color: var(--error-color);">$5,000</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-calendar"></i>
+                        <h4>Due Date</h4>
+                        <p>Feb 15, 2025</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>Make Payment</h3>
+                    <form class="payment-form">
+                        <div class="form-group">
+                            <label>Payment Amount</label>
+                            <input type="number" id="paymentAmount" placeholder="Enter amount" min="1" max="5000">
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select id="paymentMethod">
+                                <option value="credit">Credit Card</option>
+                                <option value="debit">Debit Card</option>
+                                <option value="bank">Bank Transfer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label>Expiry Date</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>CVV</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="processPayment()">Make Payment</button>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>Transaction History</h3>
+                    <div class="grades-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                                <!-- Transactions will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Scholarship Application</h3>
+                    <form class="scholarship-form">
+                        <div class="form-group">
+                            <label>Scholarship Type</label>
+                            <select id="scholarshipType">
+                                <option value="academic">Academic Excellence</option>
+                                <option value="need">Need-Based</option>
+                                <option value="merit">Merit-Based</option>
+                                <option value="sports">Sports Scholarship</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>GPA</label>
+                            <input type="number" id="applicantGPA" placeholder="Enter your GPA" step="0.01" min="0"
+                                max="4">
+                        </div>
+                        <div class="form-group">
+                            <label>Essay</label>
+                            <textarea id="scholarshipEssay" placeholder="Write your scholarship essay here..."
+                                rows="5"></textarea>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="submitScholarshipApplication()">Submit
+                            Application</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="container">
+                <h1>Contact Us</h1>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div class="card">
+                        <h3>Get in Touch</h3>
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="contactName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="contactEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select id="contactSubject">
+                                    <option value="general">General Inquiry</option>
+                                    <option value="academic">Academic Support</option>
+                                    <option value="technical">Technical Issue</option>
+                                    <option value="financial">Financial Aid</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea id="contactMessage" placeholder="Enter your message here..." rows="5"
+                                    required></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="submitContactForm()">Send
+                                Message</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Contact Information</h3>
+                        <div style="margin-bottom: 2rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary-color);"></i>
+                                <div>
+                                    <strong>Address</strong><br>
+                                    123 University Ave<br>
+                                    Education City, EC 12345
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <i class="fas fa-phone" style="color: var(--primary-color);"></i>
+                                <div>
+                                    <strong>Phone</strong><br>
+                                    +1 (555) 123-4567
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <i class="fas fa-envelope" style="color: var(--primary-color);"></i>
+                                <div>
+                                    <strong>Email</strong><br>
+                                    info@university.edu
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <i class="fas fa-clock" style="color: var(--primary-color);"></i>
+                                <div>
+                                    <strong>Office Hours</strong><br>
+                                    Mon-Fri: 8:00 AM - 6:00 PM<br>
+                                    Sat: 9:00 AM - 2:00 PM
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: var(--bg-secondary); padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+                            <i class="fas fa-map"
+                                style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                            <p>Interactive campus map coming soon!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select id="userType">
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="handleLogin()">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
